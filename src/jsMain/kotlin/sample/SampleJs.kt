@@ -182,6 +182,7 @@ fun erstelleHilfe() {
 
         }
         button {
+            classes = setOf("primaer")
             text("Hab's verstanden, zurück zur Auswahl!")
             onClickFunction = {
                 val aktuelleBelegung = Belegung.getBelegungsobjekt()
@@ -208,34 +209,42 @@ fun erstelleAuswahl() {
         h2{
             +"Einstellungen"
         }
-        +"Bitte die Fächer abwählen, die den Schülerinnen und Schülern bei der Auswahl an ihrer Schule "
-        span {
-            +"nicht"
-            classes = setOf<String>("rot")
+        p {
+            +"Bitte die Fächer abwählen, die den Schülerinnen und Schülern bei der Auswahl an ihrer Schule "
+            span {
+                +"nicht"
+                classes = setOf<String>("rot")
+            }
+            +" angezeigt werden sollen. Danach auf OK drücken."
         }
-        +" angezeigt werden sollen."
-        br
-        +"Danach auf OK drücken."
-        br
-        +"Daraufhin werden nur noch die übrigen Fächer inklusive der Pflichtfächer in der Kurswahl angezeigt und der Link in der Adresszeile des Browsers kann an die Schülerinnen und Schüler weitergegeben werden. Somit sehen die Schülerinnen und Schüler beim Aufruf dieses Links nur noch die verbliebenen Fächer dieser Liste und die Pflichtfächer."
+        p {
+            +"Daraufhin werden nur noch die übrigen Fächer inklusive der Pflichtfächer in der Kurswahl angezeigt und der Link in der Adresszeile des Browsers kann an die Schülerinnen und Schüler weitergegeben werden. Somit sehen die Schülerinnen und Schüler beim Aufruf dieses Links nur noch die verbliebenen Fächer dieser Liste und die Pflichtfächer."
+        }
 
         val fächer = Belegung.holeFächer()
         ul {
+            classes = setOf("fachliste")
             for (f in fächer) {
                 val klassen = mutableSetOf<String>()
                 if (f.pflicht == false) {
-                    checkBoxInput {
-                        checked = true
-                        id = "fach_" + f.id
-                        klassen.add("checkbox")
-                        classes = klassen
+                    li {
+                        label {
+                            checkBoxInput {
+                                checked = true
+                                id = "fach_" + f.id
+                                klassen.add("checkbox")
+                                classes = klassen
+                            }
+                            span {
+                                +f.name
+                            }
+                        }
                     }
-                    +f.name
-                    br
                 }
             }
         }
         button {
+            classes = setOf("primaer")
             text("OK")
             onClickFunction = {
                 println("Knopf gedrückt")
