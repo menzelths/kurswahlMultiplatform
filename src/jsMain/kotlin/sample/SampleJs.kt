@@ -145,6 +145,10 @@ fun erstelleHilfe() {
             br
             +"Der Empfänger sieht im Browser die übermittelte Auswahl und kann diese bei Bedarf ändern und wieder an andere Personen schicken."
 
+        p {
+            +"Bekannte Einschränkung: Ein Seminarkurs als besondere Lernleistung kann in vierfacher Wertung in Block II eingebracht werden und würde dann einem mündlichen Prüfungsfach entsprechen. Das bildet dieses Programm nicht ab: Neben dem Seminarkurs erscheint kein Feld für ein mündliches Prüfungsfach, und für das Aufgabenfeld des Seminarkurses muss ggf. ein anderes Fach als mündliches Prüfungsfach markiert werden, damit die Auswahl als gültig erscheint. Ob und wie die besondere Lernleistung eingebracht wird, bitte unbedingt mit dem Oberstufenberater klären."
+        }
+
         h3 {
             +"Empfohlene Reihenfolge (bzw. TL;DR)"
         }
@@ -178,6 +182,7 @@ fun erstelleHilfe() {
 
         }
         button {
+            classes = setOf("primaer")
             text("Hab's verstanden, zurück zur Auswahl!")
             onClickFunction = {
                 val aktuelleBelegung = Belegung.getBelegungsobjekt()
@@ -204,34 +209,42 @@ fun erstelleAuswahl() {
         h2{
             +"Einstellungen"
         }
-        +"Bitte die Fächer abwählen, die den Schülerinnen und Schülern bei der Auswahl an ihrer Schule "
-        span {
-            +"nicht"
-            classes = setOf<String>("rot")
+        p {
+            +"Bitte die Fächer abwählen, die den Schülerinnen und Schülern bei der Auswahl an ihrer Schule "
+            span {
+                +"nicht"
+                classes = setOf<String>("rot")
+            }
+            +" angezeigt werden sollen. Danach auf OK drücken."
         }
-        +" angezeigt werden sollen."
-        br
-        +"Danach auf OK drücken."
-        br
-        +"Daraufhin werden nur noch die übrigen Fächer inklusive der Pflichtfächer in der Kurswahl angezeigt und der Link in der Adresszeile des Browsers kann an die Schülerinnen und Schüler weitergegeben werden. Somit sehen die Schülerinnen und Schüler beim Aufruf dieses Links nur noch die verbliebenen Fächer dieser Liste und die Pflichtfächer."
+        p {
+            +"Daraufhin werden nur noch die übrigen Fächer inklusive der Pflichtfächer in der Kurswahl angezeigt und der Link in der Adresszeile des Browsers kann an die Schülerinnen und Schüler weitergegeben werden. Somit sehen die Schülerinnen und Schüler beim Aufruf dieses Links nur noch die verbliebenen Fächer dieser Liste und die Pflichtfächer."
+        }
 
         val fächer = Belegung.holeFächer()
         ul {
+            classes = setOf("fachliste")
             for (f in fächer) {
                 val klassen = mutableSetOf<String>()
                 if (f.pflicht == false) {
-                    checkBoxInput {
-                        checked = true
-                        id = "fach_" + f.id
-                        klassen.add("checkbox")
-                        classes = klassen
+                    li {
+                        label {
+                            checkBoxInput {
+                                checked = true
+                                id = "fach_" + f.id
+                                klassen.add("checkbox")
+                                classes = klassen
+                            }
+                            span {
+                                +f.name
+                            }
+                        }
                     }
-                    +f.name
-                    br
                 }
             }
         }
         button {
+            classes = setOf("primaer")
             text("OK")
             onClickFunction = {
                 println("Knopf gedrückt")
@@ -302,7 +315,7 @@ fun erstelleRaster(aktuelleBelegung: Belegung) {
                             classes = setOf("fett")
                             +zeile.text
                         }
-                        for (i in 0..5) {
+                        for (i in 0..6) {
                             td {} //Leere Felder
                         }
                     }
