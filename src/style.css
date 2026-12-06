@@ -118,8 +118,12 @@ td:first-child {
 }
 
 /* Bereichsüberschriften */
-tr:has(> td.fett:first-child) > td {
+tr:has(> td.fett:first-child) {
     border-bottom: 2px solid var(--blue);
+}
+
+tr:has(> td.fett:first-child) > td {
+    border-bottom: 0;
     padding-top: 22px;
 }
 
