@@ -1,4 +1,18 @@
-/* Schlichtes, helles Layout im Stil von Bootstrap 5 */
+/* Kurswahl – helles, ruhiges Layout.
+   Farben: LF = dunkelblau, BF = petrol, WF = hellblau, mündliche Prüfung = gelb. */
+
+:root {
+    --ink: #1e2a38;
+    --muted: #6b7685;
+    --paper: #f4f2ec;
+    --card: #ffffff;
+    --line: #efece4;
+    --edge: #e3e0d6;
+    --blue: #1d4e89;
+    --teal: #23766a;
+    --wf: #d6e4f4;
+    --gelb: #f2b544;
+}
 
 * {
     box-sizing: border-box;
@@ -6,209 +20,276 @@
 
 body {
     margin: 0;
-    padding: 16px;
+    padding: 28px 16px;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    font-size: 1rem;
+    font-size: 16px;
     line-height: 1.5;
-    color: #212529;
-    background-color: #f8f9fa;
+    color: var(--ink);
+    background: var(--paper);
 }
 
 #container {
-    max-width: 900px;
+    max-width: 940px;
     margin: 0 auto;
 }
 
-.panel {
-    background-color: #fff;
-    border: 1px solid #dee2e6;
-    border-radius: 6px;
-    padding: 20px;
+#container::before {
+    content: "Kurswahl Oberstufe";
+    display: block;
+    margin-bottom: 18px;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
 }
 
-h2, h3 {
-    font-weight: 500;
-    line-height: 1.2;
-    margin: 0 0 .5rem;
+.panel {
+    background: var(--card);
+    border: 1px solid var(--edge);
+    border-radius: 12px;
+    padding: 18px 20px;
 }
 
 h2 {
-    font-size: 2rem;
+    margin: 0 0 .5em;
+    font-size: 1.5rem;
 }
 
 h3 {
-    font-size: 1.4rem;
-    margin-top: 1.5rem;
+    margin: 1.6em 0 .4em;
+    font-size: .8rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--blue);
+    padding-bottom: 4px;
+    border-bottom: 2px solid var(--blue);
 }
 
 p {
-    margin: 0 0 1rem;
+    margin: 0 0 .9em;
 }
 
 a {
-    color: #0d6efd;
-}
-
-a:hover {
-    color: #0a58ca;
+    color: var(--blue);
 }
 
 ul {
-    padding-inline-start: 1.5rem;
+    padding-inline-start: 1.2em;
 }
 
-/* Buttons */
+/* ---------- Buttons ---------- */
 button {
     font: inherit;
-    color: #fff;
-    background-color: #0d6efd;
-    border: 1px solid #0d6efd;
-    border-radius: 4px;
-    padding: 6px 12px;
-    margin: 0 6px 16px 0;
+    font-size: .88rem;
+    font-weight: 600;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid #d4d0c4;
+    border-radius: 8px;
+    padding: 8px 16px;
+    margin: 0 8px 14px 0;
     cursor: pointer;
 }
 
 button:hover {
-    background-color: #0b5ed7;
-    border-color: #0a58ca;
+    border-color: var(--blue);
+    color: var(--blue);
 }
 
 button:focus-visible {
-    outline: 0;
-    box-shadow: 0 0 0 .2rem rgba(13, 110, 253, .35);
+    outline: 3px solid #a9c4e6;
+    outline-offset: 1px;
 }
 
-button:nth-of-type(2):not(:only-of-type) {
-    color: #6c757d;
-    background-color: transparent;
-    border-color: #6c757d;
-}
-
-button:nth-of-type(2):not(:only-of-type):hover {
-    color: #fff;
-    background-color: #6c757d;
-}
-
-/* Tabelle */
+/* ---------- Tabelle ---------- */
 table {
     width: 100%;
     border-collapse: collapse;
-    margin-bottom: 1rem;
+    margin-bottom: 8px;
 }
 
 td {
-    padding: 6px 8px;
-    border: 1px solid #dee2e6;
-    white-space: nowrap;
+    padding: 9px 4px;
+    border-bottom: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
 }
 
 td:first-child {
-    white-space: normal;
+    padding-left: 12px;
 }
 
-/* Überschriftszeilen und Summenzeile */
+/* Bereichsüberschriften */
 tr:has(> td.fett:first-child) > td {
-    background-color: #e9ecef;
+    border-bottom: 2px solid var(--blue);
+    padding-top: 22px;
+}
+
+tr:has(> td.fett:first-child) > td:first-child {
+    font-size: .75rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--blue);
+}
+
+/* Summenzeile (Wochenstunden) */
+tr:last-child > td,
+tr:has(> td.fett:first-child):last-child > td {
+    padding-top: 12px;
 }
 
 .zentriert {
     text-align: center;
     vertical-align: middle;
+    min-width: 54px;
+    font-size: .85rem;
+    color: #4a5565;
+}
+
+/* Kurswahl-Felder als abgerundete Schaltflächen:
+   Hintergrund nur im Inhaltsbereich der Zelle */
+td.klickbar,
+td.belegt_LF,
+td.belegt_BF,
+td.belegt_WF,
+td.belegt_m {
+    padding: 5px 4px;
+    background-clip: content-box;
+    border-radius: 12px;
+    font-weight: 700;
 }
 
 .klickbar {
-    background-color: #f8d7da;
+    background-color: #eef1f5;
+    color: #7a8697;
     cursor: pointer;
+    user-select: none;
 }
 
 .klickbar:hover {
-    background-color: #f1aeb5;
+    background-color: var(--wf);
+    color: var(--blue);
 }
 
-.belegt_LF,
-.belegt_BF,
-.belegt_WF,
+.belegt_LF {
+    background-color: var(--blue);
+    color: #fff;
+}
+
+.belegt_BF {
+    background-color: var(--teal);
+    color: #fff;
+}
+
+.belegt_WF {
+    background-color: var(--wf);
+    color: var(--blue);
+}
+
 .belegt_m {
-    background-color: #ffc107;
-    font-weight: bold;
+    background-color: var(--gelb);
+    color: #3a2600;
 }
 
-/* Meldungen unter der Tabelle (wie Bootstrap-Alerts) */
-.panel > div > ul {
-    list-style: none;
-    padding-inline-start: 0;
-}
-
-li > .rot,
-li > .grün,
-li > .hinweis {
-    display: block;
-    padding: 8px 12px;
-    margin-bottom: 4px;
-    border: 1px solid transparent;
-    border-radius: 4px;
-}
-
-.rot {
-    color: #842029;
-}
-
-.grün {
-    color: #0f5132;
-}
-
-li > .rot {
-    background-color: #f8d7da;
-    border-color: #f5c2c7;
-}
-
-li > .grün {
-    background-color: #d1e7dd;
-    border-color: #badbcc;
-}
-
-.hinweis {
-    color: #664d03;
-    background-color: #fff3cd;
-    border-color: #ffecb5;
-}
-
+/* Anrechnungspflichtige Kurse */
 .blau {
-    color: #0d6efd;
-}
-
-.rotText {
-    color: #dc3545;
-}
-
-.grünText {
-    color: #198754;
+    color: var(--blue);
 }
 
 .fett {
-    font-weight: bold;
+    font-weight: 700;
+}
+
+/* ---------- Meldungen ---------- */
+.panel > div > ul {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 12px 0 0;
+    border-top: 1px solid var(--edge);
+}
+
+.panel > div > ul > li {
+    padding: 3px 0 3px 26px;
+    position: relative;
+}
+
+.panel > div > ul > li::before {
+    position: absolute;
+    left: 0;
+    width: 18px;
+    text-align: center;
+    font-weight: 800;
+}
+
+.rot {
+    color: #a3262a;
+}
+
+.grün {
+    color: #1f6b3f;
+}
+
+.hinweis {
+    color: #8a5a00;
+}
+
+li:has(> .rot)::before {
+    content: "\2715";
+    color: #a3262a;
+}
+
+li:has(> .grün)::before {
+    content: "\2713";
+    color: #1f6b3f;
+}
+
+li:has(> .hinweis)::before {
+    content: "!";
+    color: #8a5a00;
+}
+
+/* Gesamtergebnis */
+.rotText,
+.grünText {
+    margin-top: 10px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    border: 1px solid;
+}
+
+.rotText {
+    color: #8e1f23;
+    background: #fbe9e9;
+    border-color: #f0c8c8;
+}
+
+.grünText {
+    color: #1f6b3f;
+    background: #e6f3ea;
+    border-color: #bfdcc9;
 }
 
 .klein {
-    font-size: .8rem;
-    color: #6c757d;
+    font-size: .75rem;
+    color: var(--muted);
 }
 
 @media screen and (max-width: 640px) {
     body {
-        padding: 8px;
+        padding: 12px 8px;
     }
 
     .panel {
         padding: 12px;
     }
 
-    table {
-        font-size: .85rem;
+    td {
+        padding: 7px 2px;
     }
 
-    td {
-        padding: 4px;
+    .zentriert {
+        min-width: 38px;
+    }
+
+    #container::before {
+        font-size: 1.4rem;
     }
 }
