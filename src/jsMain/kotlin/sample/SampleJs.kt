@@ -306,7 +306,7 @@ fun erstelleRaster(aktuelleBelegung: Belegung) {
                             classes = setOf("fett")
                             +zeile.text
                         }
-                        for (i in 0..5) {
+                        for (i in 0..6) {
                             td {} //Leere Felder
                         }
                     }
