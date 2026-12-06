@@ -145,6 +145,10 @@ fun erstelleHilfe() {
             br
             +"Der Empfänger sieht im Browser die übermittelte Auswahl und kann diese bei Bedarf ändern und wieder an andere Personen schicken."
 
+        p {
+            +"Bekannte Einschränkung: Ein Seminarkurs als besondere Lernleistung kann in vierfacher Wertung in Block II eingebracht werden und würde dann einem mündlichen Prüfungsfach entsprechen. Das bildet dieses Programm nicht ab: Neben dem Seminarkurs erscheint kein Feld für ein mündliches Prüfungsfach, und für das Aufgabenfeld des Seminarkurses muss ggf. ein anderes Fach als mündliches Prüfungsfach markiert werden, damit die Auswahl als gültig erscheint. Ob und wie die besondere Lernleistung eingebracht wird, bitte unbedingt mit dem Oberstufenberater klären."
+        }
+
         h3 {
             +"Empfohlene Reihenfolge (bzw. TL;DR)"
         }
